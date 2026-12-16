@@ -77,7 +77,7 @@ CREATE TABLE entretien(
         ON DELETE RESTRICT,
 
     check(cout >= 0),
-    CHECK(date_realisee IS NULL OR date_realisee >= date_prevue)
+    CHECK(date_realisee IS NULL OR date_realisee > date_prevue)
 );
 
 CREATE TABLE paiement(
@@ -97,5 +97,5 @@ CREATE TABLE paiement(
         REFERENCES reservation(reservation_id)
         ON DELETE CASCADE,
 
-    CHECK(montant >= 0)
+    CHECK(montant > 0)
 );
