@@ -77,7 +77,7 @@ CREATE TABLE entretien(
         ON DELETE RESTRICT,
 
     check(cout >= 0),
-    CHECK(date_realisee IS NULL OR date_realisee > date_prevue)
+    CHECK(date_realisee IS NULL OR date_realisee >= date_prevue)
 );
 
 CREATE TABLE paiement(
