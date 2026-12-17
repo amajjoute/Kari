@@ -2,7 +2,7 @@ CREATE TABLE client(
     client_id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(150) NOT NULL,
     prenom VARCHAR(150) NOT NULL,
-    tel VARCHAR(10) NOT NULL UNIQUE,
+    tel CHAR(10) NOT NULL UNIQUE,
     email VARCHAR(150),
     ville VARCHAR(150),
     date_permis DATE NOT NULL
@@ -33,7 +33,7 @@ CREATE TABLE reservation(
     date_fin DATE NOT NULL,
 
     prix_par_jour_applique INT NOT NULL,
-    caution INT NOT NULL DEFAULT 0,
+    caution INT DEFAULT 0,
 
     statut ENUM(
         'en_attente',
@@ -41,7 +41,7 @@ CREATE TABLE reservation(
         'en_cours',
         'terminee',
         'annulee'
-    ) NOT NULL DEFAULT 'en_attente',
+    ) DEFAULT 'en_attente',
 
     date_creation DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
 
