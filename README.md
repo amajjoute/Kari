@@ -213,6 +213,20 @@ Les captures de tests d'intégrité sont enregistrées dans `docs/captures/`.
 
 ![Suppression d'une ligne référencée refusée](docs/captures/suppression_ligne_referencee.png)
 
+
 ### Résultats des requêtes métier
 
-Ajouter ici les captures des résultats d'exécution des requêtes 1 à 10, si elles ont été réalisées. Les captures de résultats ne sont pas présentes dans l'archive fournie au moment de la rédaction.
+Les résultats des dix requêtes SQL (US-05 et US-06) sont obtenus par l'exécution du fichier `query.sql` sur la base de données `kraya`.
+
+| Requête | Question métier | Résultat attendu |
+|---|---|---|
+| 1 | Véhicules disponibles aujourd'hui | Liste des véhicules disponibles |
+| 2 | Réservations d'un client | Réservations avec modèle et immatriculation |
+| 3 | Chiffre d'affaires par mois | Total des paiements regroupés par mois |
+| 4 | Clients sans réservation | Liste des clients sans réservation |
+| 5 | Véhicules au-dessus du prix moyen | Véhicules dont le prix dépasse la moyenne |
+| 6 | Réservations par statut | Nombre de réservations pour chaque statut |
+| 7 | Clients avec plus de 2 réservations | Liste des clients concernés |
+| 8 | Total encaissé par véhicule | Somme des paiements par véhicule |
+| 9 | Entretiens prévus dans 30 jours | Liste des entretiens à venir |
+| 10 | Top 3 des véhicules les plus loués | Classement des trois véhicules les plus loués |
