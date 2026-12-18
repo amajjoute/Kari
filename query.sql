@@ -78,3 +78,93 @@ WHERE prix_par_jour > (
     SELECT AVG(prix_par_jour)
     FROM vehicule
 );
+
+-- ============================================
+-- US-06 : REQUÊTES MÉTIER 6 À 10
+-- ============================================
+
+-- 6. Combien de réservations existe-t-il pour chaque statut ?
+
+SELECT
+    statut,
+    COUNT(*) AS nombre_reservations
+FROM reservation
+GROUP BY statut;
+
+
+-- 7. Quels clients ont effectué plus de 2 réservations ?
+
+SELECT
+    c.client_id,
+    c.nom,
+    c.prenom,
+    COUNT(r.reservation_id) AS nombre_reservations
+FROM client c
+INNER JOIN reservation r
+    ON c.client_id = r.client_id
+GROUP BY
+    c.client_id,
+    c.nom,
+    c.prenom
+HAVING COUNT(r.reservation_id) > 2;
+
+
+-- 8. Quel est le total encaissé pour chaque véhicule ?
+-- On additionne les paiements liés aux réservations de chaque véhicule.
+-- Les véhicules sans paiement affichent 0.
+
+SELECT
+    v.vehicule_id,
+    v.marque,
+    v.modele,
+    v.immatriculation,
+    COALESCE(SUM(p.montant), 0) AS total_encaisse_centimes
+FROM vehicule v
+LEFT JOIN reservation r
+    ON v.vehicule_id = r.vehicule_id
+LEFT JOIN paiement p
+    ON r.reservation_id = p.reservation_id
+GROUP BY
+    v.vehicule_id,
+    v.marque,
+    v.modele,
+    v.immatriculation;
+
+
+-- 9. Quels entretiens sont prévus dans les 30 prochains jours ?
+
+SELECT
+    e.entretien_id,
+    v.marque,
+    v.modele,
+    v.immatriculation,
+    e.type,
+    e.date_prevue
+FROM entretien e
+INNER JOIN vehicule v
+    ON e.vehicule_id = v.vehicule_id
+WHERE e.date_prevue BETWEEN CURDATE()
+    AND DATE_ADD(CURDATE(), INTERVAL 30 DAY)
+ORDER BY e.date_prevue ASC;
+
+
+-- 10. Quels sont les 3 véhicules les plus loués ?
+-- On exclut les réservations annulées du classement.
+
+SELECT
+    v.vehicule_id,
+    v.marque,
+    v.modele,
+    v.immatriculation,
+    COUNT(r.reservation_id) AS nombre_locations
+FROM vehicule v
+INNER JOIN reservation r
+    ON v.vehicule_id = r.vehicule_id
+WHERE r.statut <> 'annulee'
+GROUP BY
+    v.vehicule_id,
+    v.marque,
+    v.modele,
+    v.immatriculation
+ORDER BY nombre_locations DESC
+LIMIT 3;
